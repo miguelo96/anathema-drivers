@@ -2,10 +2,12 @@
 
 A display driver for NVIDIA Turing GPUs (built and meant for the GTX 1650, TU116), and
 Blackwell GB20x (RTX 50, RTX PRO Blackwell), on macOS 27.3 x86_64 under Anathema. It takes the card, starts the GSP firmware with NVIDIA's open resource manager, lights the monitor's native
-mode with NVIDIA's modesetting core, and publishes an `IOFramebuffer`. By default WindowServer still draws the desktop on the processor.
+mode with NVIDIA's modesetting core, and publishes an `IOFramebuffer`. Up to Anathema 0.1.3 WindowServer draws the desktop on the processor by default. With 0.2.0, as it is
+planned, the card draws it by itself on GA104, GA107 and RTX 50, and on Turing when `nvc_accel=1` is in the boot line.
 
-**The card can also draw the whole desktop, through Metal and Vulkan. That is experimental:** it is off unless `nvc_pipe=1` and more are
-set, needs a prepared disk ([below](#a-disk-for-the-desktop-on-the-card-experimental-nvc_pipe1)), and is not in the Anathema download.
+**The card can draw the whole desktop, through Metal and Vulkan. That is experimental.** In 0.1.3 it is off unless `nvc_pipe=1` and more are
+set, needs a prepared disk ([below](#a-disk-for-the-desktop-on-the-card-experimental-nvc_pipe1)), and is not in the download. The results below are from that way;
+the 0.2.0 way has not been tried on a real Turing card yet.
 On Turing cards it also needs code that is not in this repository yet: [pull request 474](https://github.com/summythq/anathema/pull/474).
 
 ## Authors
@@ -26,7 +28,9 @@ On Turing cards it also needs code that is not in this repository yet: [pull req
 | **Desktop drawn by the card**, macOS 27.3 (26C62, a 0.1.3 test image), build `cd80567ed904` | works, several boots on 27 December: a window moved by a program at 137.8 frames a second; 459,373 short Metal jobs, none wrong. Safari, Firefox and Discord were used on it | not yet; the driver side is pull request 474 |
 
 Known on that desktop: without two fixes that are not in this repository, screenshots come out empty or are not saved. With both,
-Cmd-Shift-3 and an area with Cmd-Shift-4 gave complete pictures on 28 December, one boot; one of the two relaxes a security check. With `serial=3` in the boot line
+Cmd-Shift-3 and an area capture gave complete pictures on 28 December, one boot. One of the two relaxes a security check: `tccd`, which
+decides about privacy permissions, then accepts the permissions of the Apple platform program that is responsible for the request. It is
+off unless `ansb_resp_ents=1` is in the boot line. With `serial=3` in the boot line
 a PC with a real serial port stutters; leave it out. Not tested: sleep, HDMI, more than one display, 60 Hz, games, other Turing cards.
 
 The driver's own GPU tests passed there too: channels, copies, a compute program, a 3D clear, a full ring and recovery from a fault, one boot each.
