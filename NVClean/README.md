@@ -2,12 +2,12 @@
 
 A display driver for NVIDIA Turing GPUs (built and meant for the GTX 1650, TU116), and
 Blackwell GB20x (RTX 50, RTX PRO Blackwell), on macOS 27.3 x86_64 under Anathema. It takes the card, starts the GSP firmware with NVIDIA's open resource manager, lights the monitor's native
-mode with NVIDIA's modesetting core, and publishes an `IOFramebuffer`. Up to Anathema 0.1.3 WindowServer draws the desktop on the processor by default. With 0.2.0, as it is
+mode with NVIDIA's modesetting core, and publishes an `IOFramebuffer`. Up to Anathema 0.1.5 WindowServer draws the desktop on the processor by default. With 0.2.0, as it is
 planned, the card draws it by itself on GA104, GA107 and RTX 50, and on Turing when `nvc_accel=1` is in the boot line.
 
-**The card can draw the whole desktop, through Metal and Vulkan. That is experimental.** In 0.1.3 it is off unless `nvc_pipe=1` and more are
+**The card can draw the whole desktop, through Metal and Vulkan. That is experimental.** Up to 0.1.5 it is off unless `nvc_pipe=1` and more are
 set, needs a prepared disk ([below](#a-disk-for-the-desktop-on-the-card-experimental-nvc_pipe1)), and is not in the download. The results below are from that way;
-the 0.2.0 way has not been tried on a real Turing card yet.
+the 0.2.0 way has run once on a real GTX 1650, on 30 December, for a few minutes: the card drew the desktop, without a fallback. That was a build of our own from the 0.2.0 branch, with the GTX 16 firmware added.
 On Turing cards it also needs code that is not in this repository yet: [pull request 474](https://github.com/summythq/anathema/pull/474).
 
 ## Authors
